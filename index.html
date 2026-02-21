@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AI-LOS — AI Life Operating System</title>
+  <meta name="description" content="AI-LOS: One prompt to manage your entire digital life. An autonomous AI system that analyzes emails, tasks, goals, and meetings to optimize your productivity." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- ═══════════════ HEADER ═══════════════ -->
+  <header class="top-bar">
+    <div class="logo">
+      <div class="logo-icon">
+        <svg width="32" height="32" viewBox="0 0 32 32" fill="none">
+          <circle cx="16" cy="16" r="14" stroke="url(#g1)" stroke-width="2"/>
+          <circle cx="16" cy="16" r="8" stroke="url(#g1)" stroke-width="1.5" opacity="0.6"/>
+          <circle cx="16" cy="16" r="3" fill="url(#g1)"/>
+          <line x1="16" y1="2" x2="16" y2="8" stroke="url(#g1)" stroke-width="1.5"/>
+          <line x1="16" y1="24" x2="16" y2="30" stroke="url(#g1)" stroke-width="1.5"/>
+          <line x1="2" y1="16" x2="8" y2="16" stroke="url(#g1)" stroke-width="1.5"/>
+          <line x1="24" y1="16" x2="30" y2="16" stroke="url(#g1)" stroke-width="1.5"/>
+          <defs><linearGradient id="g1" x1="0" y1="0" x2="32" y2="32"><stop stop-color="#00e5ff"/><stop offset="1" stop-color="#7c4dff"/></linearGradient></defs>
+        </svg>
+      </div>
+      <div>
+        <h1 class="logo-title">AI-LOS</h1>
+        <p class="logo-sub">AI Life Operating System</p>
+      </div>
+    </div>
+    <p class="tagline">One prompt to manage your entire digital life.</p>
+  </header>
+
+  <!-- ═══════════════ MAIN GRID ═══════════════ -->
+  <main class="dashboard">
+
+    <!-- ──────── LEFT: INPUT PANEL ──────── -->
+    <aside class="panel panel--input" id="inputPanel">
+      <div class="panel-header">
+        <h2>Input Modules</h2>
+        <button class="btn btn--ghost" id="btnDemo" title="Load demo data">
+          <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M2 4h12M2 8h8M2 12h10" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+          Demo Mode
+        </button>
+      </div>
+
+      <!-- EMAIL -->
+      <details class="input-module" open>
+        <summary>
+          <span class="module-icon">📧</span>
+          <span>Email Input</span>
+        </summary>
+        <textarea id="inputEmail" rows="5" placeholder="Paste your emails here…"></textarea>
+      </details>
+
+      <!-- TASKS -->
+      <details class="input-module" open>
+        <summary>
+          <span class="module-icon">✅</span>
+          <span>Task Input</span>
+        </summary>
+        <textarea id="inputTasks" rows="4" placeholder="Enter tasks and deadlines (one per line)…"></textarea>
+      </details>
+
+      <!-- GOALS -->
+      <details class="input-module" open>
+        <summary>
+          <span class="module-icon">🎯</span>
+          <span>Goals Input</span>
+        </summary>
+        <textarea id="inputGoals" rows="3" placeholder="Enter personal or professional goals…"></textarea>
+      </details>
+
+      <!-- MEETINGS -->
+      <details class="input-module" open>
+        <summary>
+          <span class="module-icon">🗓️</span>
+          <span>Meeting Input</span>
+        </summary>
+        <textarea id="inputMeetings" rows="4" placeholder="Paste meeting notes or transcripts…"></textarea>
+      </details>
+
+      <!-- RUN BUTTON -->
+      <button class="btn btn--run" id="btnRun">
+        <span class="btn-pulse"></span>
+        <svg width="20" height="20" viewBox="0 0 20 20" fill="none"><polygon points="5,3 17,10 5,17" fill="currentColor"/></svg>
+        Run AI-LOS
+      </button>
+
+      <!-- Master command -->
+      <div class="master-cmd" id="masterCmd">
+        <p class="master-label">MASTER AUTONOMOUS COMMAND</p>
+        <p class="master-text">"Act as my AI Life Operating System. Analyze my emails, tasks, goals, and meetings. Extract tasks, assign priorities, generate replies, create optimized schedule, and recommend next best action."</p>
+      </div>
+    </aside>
+
+    <!-- ──────── RIGHT: OUTPUT DASHBOARD ──────── -->
+    <section class="panel panel--output" id="outputPanel">
+
+      <!-- Loading overlay -->
+      <div class="loading-overlay" id="loadingOverlay">
+        <div class="loader-ring"></div>
+        <p class="loader-phase" id="loaderPhase">Initializing AI-LOS…</p>
+        <div class="phase-progress">
+          <div class="phase-bar" id="phaseBar"></div>
+        </div>
+      </div>
+
+      <!-- Placeholder when empty -->
+      <div class="empty-state" id="emptyState">
+        <div class="empty-icon">
+          <svg width="80" height="80" viewBox="0 0 80 80" fill="none">
+            <circle cx="40" cy="40" r="36" stroke="url(#g2)" stroke-width="2" stroke-dasharray="6 4" opacity="0.3"/>
+            <circle cx="40" cy="40" r="20" stroke="url(#g2)" stroke-width="1.5" opacity="0.2"/>
+            <circle cx="40" cy="40" r="6" fill="url(#g2)" opacity="0.4"/>
+            <defs><linearGradient id="g2" x1="0" y1="0" x2="80" y2="80"><stop stop-color="#00e5ff"/><stop offset="1" stop-color="#7c4dff"/></linearGradient></defs>
+          </svg>
+        </div>
+        <h3>AI-LOS Awaiting Input</h3>
+        <p>Enter your data in the input modules, then click <strong>Run AI-LOS</strong> to begin autonomous analysis.</p>
+      </div>
+
+      <!-- Results (hidden until run) -->
+      <div class="results hidden" id="results">
+
+        <!-- S1: LIFE OVERVIEW -->
+        <article class="card card--overview" id="cardOverview">
+          <div class="card-header"><span class="card-num">01</span><h3>Life Overview Summary</h3></div>
+          <div class="card-body" id="outOverview"></div>
+        </article>
+
+        <!-- S2: EXTRACTED TASKS -->
+        <article class="card card--tasks" id="cardTasks">
+          <div class="card-header"><span class="card-num">02</span><h3>Extracted Tasks</h3></div>
+          <div class="card-body" id="outTasks"></div>
+        </article>
+
+        <!-- S3: PRIORITY MATRIX -->
+        <article class="card card--priority" id="cardPriority">
+          <div class="card-header"><span class="card-num">03</span><h3>Priority Matrix</h3></div>
+          <div class="card-body" id="outPriority"></div>
+        </article>
+
+        <!-- S4: EMAIL RESPONSES -->
+        <article class="card card--email" id="cardEmail">
+          <div class="card-header"><span class="card-num">04</span><h3>Generated Email Responses</h3></div>
+          <div class="card-body" id="outEmail"></div>
+        </article>
+
+        <!-- S5: SCHEDULE -->
+        <article class="card card--schedule" id="cardSchedule">
+          <div class="card-header"><span class="card-num">05</span><h3>Optimized Daily Schedule</h3></div>
+          <div class="card-body" id="outSchedule"></div>
+        </article>
+
+        <!-- S6: NEXT ACTION -->
+        <article class="card card--action" id="cardAction">
+          <div class="card-header"><span class="card-num">06</span><h3>Most Important Next Action</h3></div>
+          <div class="card-body" id="outAction"></div>
+        </article>
+
+        <!-- S7: RECOMMENDATIONS -->
+        <article class="card card--recs" id="cardRecs">
+          <div class="card-header"><span class="card-num">07</span><h3>AI Productivity Recommendations</h3></div>
+          <div class="card-body" id="outRecs"></div>
+        </article>
+
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <p>AI-LOS v1.0 — Prompt-Based Autonomous AI Automation &middot; Built for TruboHaq 2.0</p>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
